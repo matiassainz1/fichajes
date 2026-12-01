@@ -479,6 +479,31 @@
       text-decoration: underline;
       cursor: pointer;
     }
+    /* Mensaje de bienvenida al pulsar "Entrar" (se ve 3 segundos). */
+    #mensaje-bienvenida {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      max-width: 420px;
+      text-align: center;
+      background: #ffe4ec;
+      color: #5a1730;
+      border: 2px solid #f5b5c8;
+      padding: 32px 24px;
+      border-radius: 20px;
+      font-size: 30px;
+      font-weight: bold;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 100;
+    }
+    #mensaje-bienvenida.visible {
+      opacity: 1;
+    }
   </style>
 </head>
 
@@ -613,11 +638,14 @@
     </div>
   </div>
 
+  <div id="mensaje-bienvenida">Que tengas un buen día, cariño ❤️</div>
+
   <script>
     // COMPORTAMIENTO (JavaScript)
 
     // 1. Localizamos las piezas de la página con las que vamos a trabajar.
     const botonEntrar = document.getElementById("boton-entrar");
+    const mensajeBienvenida = document.getElementById("mensaje-bienvenida");
     const botonSalir = document.getElementById("boton-salir");
     const botonDeshacer = document.getElementById("boton-deshacer");
     const lista = document.getElementById("lista");
@@ -1238,6 +1266,14 @@
       historial.push(JSON.stringify(fichajes));
     }
 
+    // Muestra el mensaje de bienvenida 3 segundos y lo esconde.
+    function mostrarBienvenida() {
+      mensajeBienvenida.classList.add("visible");
+      setTimeout(function () {
+        mensajeBienvenida.classList.remove("visible");
+      }, 3000);
+    }
+
     // 11. Qué pasa al pulsar "Entrar".
     function entrar() {
       guardarFoto();
@@ -1254,6 +1290,8 @@
 
       guardar();
       dibujar();
+
+      mostrarBienvenida();
     }
 
     // 12. Qué pasa al pulsar "Salir".
